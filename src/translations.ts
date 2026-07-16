@@ -501,9 +501,9 @@ export const TRANSLATIONS: Record<string, Record<Language, string>> = {
     en: 'From the blessings of Atlas and Souss'
   },
   about_story_desc_1: {
-    ar: 'اسمي يوسف، وقد نشأت في كنف عائلة سوسية مغربية عريقة، حيث كان العسل الطبيعي الحر وزيت الأركان النقي يمثلان أساس الحياة اليومية والشفاء والبركة. لطالما شاهدت أبي وهو يربي النحل في الأطلس ويحرص على جني المنتجات في مواسمها الطبيعية دون الإضرار بالبيئة.',
-    fr: 'Je m\'appelle Youssef. J\'aimerais partager avec vous notre héritage familial soussi marocain, où le miel naturel et l\'huile d\'argan étaient le centre de la guérison et du bien-être quotidien, inspiré par mon père qui élevait ses propres abeilles.',
-    en: 'My name is Youssef, and I grew up in an authentic Moroccan Souss family, where pure natural honey and argan oil were the heart of daily life. I watched my father raise bees in the Atlas mountains to harvest in harmony with natural seasons.'
+    ar: 'اسمي يوسف، وقد نشأت في كنف عائلة سوسية مغربية عريقة، حيث كان العسل الطبيعي الحر وزيت الأركان النقي يمثلان أساس الحياة اليومية والشفاء والبركة. لطالما شاهدت أبي يربي النحل في سوس ويحرص على جني المنتجات الطبيعية في مواسمها دون الإضرار بالبيئة.',
+    fr: 'Je m\'appelle Youssef. J\'aimerais partager avec vous notre héritage familial soussi marocain, où le miel naturel et l\'huile d\'argan étaient le centre de la guérison et du bien-être quotidien, inspiré par mon père qui élevait ses propres abeilles dans le Souss et veillait à récolter les produits naturels en saison sans nuire à l\'environnement.',
+    en: 'My name is Youssef, and I grew up in an authentic Moroccan Souss family, where pure natural honey and argan oil were the heart of daily life. I watched my father raise bees in Souss and make sure to harvest natural products in their seasons without harming the environment.'
   },
   about_story_desc_2: {
     ar: 'عندما أسست تاسيلا بيو، كان هدفي بسيطاً وواضحاً: توفير منتج طبيعي وبكر 100٪ يحمل توقيعي الشخصي وضمان الأمانة الكاملة. لا نستخدم آلات صناعية تغير خواص الطبيعة، بل نعتمد على العصر والكبس التقليدي على البارد وتعبئة الأواني المنزلية المعقمة بحرص شديد قطعة بقطعة.',
