@@ -56,6 +56,7 @@ export default function App() {
   // Dynamic products list (synced in real-time with Firestore)
   const [products, setProducts] = useState<Product[]>([]);
   const [isProductsEmpty, setIsProductsEmpty] = useState<boolean>(false);
+  const [isLoadingProducts, setIsLoadingProducts] = useState<boolean>(true);
 
   // Submitted orders state (synced in real-time with Firestore)
   const [orders, setOrders] = useState<Order[]>([]);
@@ -152,6 +153,7 @@ export default function App() {
       if (isEmpty !== undefined) {
         setIsProductsEmpty(isEmpty);
       }
+      setIsLoadingProducts(false);
     });
     return () => unsubscribe();
   }, []);
@@ -309,7 +311,7 @@ export default function App() {
     }
   };
 
-  const activeProducts = products.length === 0 ? DEFAULT_PRODUCTS : products;
+  const activeProducts = products.length === 0 ? (isLoadingProducts ? [] : DEFAULT_PRODUCTS) : products;
 
   return (
     <div className="flex flex-col min-h-screen bg-brand-black text-brand-cream selection:bg-brand-gold selection:text-brand-black">
@@ -344,6 +346,7 @@ export default function App() {
                 onOrderProduct={handleOrderProduct}
                 lang={lang}
                 onAddToCart={handleAddToCart}
+                isLoadingProducts={isLoadingProducts}
               />
             )}
 

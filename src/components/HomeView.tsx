@@ -11,6 +11,7 @@ interface HomeViewProps {
   onOrderProduct: (productId: string, variantId: string) => void;
   onAddToCart: (productId: string, variantId: string) => void;
   lang: Language;
+  isLoadingProducts?: boolean;
 }
 
 export default function HomeView({
@@ -18,7 +19,8 @@ export default function HomeView({
   setView,
   onOrderProduct,
   onAddToCart,
-  lang
+  lang,
+  isLoadingProducts = false
 }: HomeViewProps) {
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
   const [activeCategory, setActiveCategory] = useState('amlou');
@@ -352,7 +354,51 @@ export default function HomeView({
           </p>
         </div>
 
-        {products.length === 0 ? (
+        {isLoadingProducts ? (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3].map((idx) => (
+                <div
+                  key={`skeleton-${idx}`}
+                  className="bg-[#0B0F0A] border border-brand-gold/5 rounded-xs flex flex-col justify-between overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] animate-pulse"
+                >
+                  {/* Media Block Skeleton */}
+                  <div className="relative aspect-square bg-brand-black-soft/50 border-b border-brand-gold/5 flex-shrink-0 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full border border-brand-gold/10 flex items-center justify-center bg-brand-black text-brand-gold/20">
+                      <Sparkles size={24} className="animate-pulse" />
+                    </div>
+                  </div>
+
+                  {/* Detail Block Skeleton */}
+                  <div className="p-5 flex-grow flex flex-col justify-between">
+                    <div className="space-y-3">
+                      <div className="h-5 bg-brand-gold/10 rounded-xs w-2/3" />
+                      <div className="space-y-2">
+                        <div className="h-3 bg-brand-gold/5 rounded-xs w-full" />
+                        <div className="h-3 bg-brand-gold/5 rounded-xs w-2/3" />
+                      </div>
+                      <div className="pt-2">
+                        <div className="h-6 bg-brand-gold/5 rounded-xs w-1/3" />
+                      </div>
+                    </div>
+
+                    {/* Footer Block Skeleton */}
+                    <div className="pt-4 mt-4 border-t border-brand-gold/5 flex items-center justify-between gap-3">
+                      <div className="space-y-1">
+                        <div className="h-2 bg-brand-gold/5 rounded-xs w-10" />
+                        <div className="h-4 bg-brand-gold/10 rounded-xs w-16" />
+                      </div>
+                      <div className="flex gap-2">
+                        <div className="w-8 h-8 rounded-xs bg-brand-gold/5" />
+                        <div className="w-20 h-8 rounded-xs bg-brand-gold/10" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : products.length === 0 ? (
           <div className="max-w-4xl mx-auto px-4 py-16">
             <div className="border border-brand-gold/20 bg-brand-black-soft/30 p-12 text-center rounded-sm shadow-[0_15px_45px_rgba(0,0,0,0.5)] flex flex-col items-center space-y-6">
               <div className="w-16 h-16 rounded-full border border-brand-gold/20 flex items-center justify-center bg-brand-black text-brand-gold/70">
