@@ -1,16 +1,40 @@
 import { Product } from './types';
 
-// Exact image paths generated for the brand (loaded from the public folder for 100% reliability in production/Vercel)
+import logo from './assets/images/logo_tassila_1783872761746.jpg';
+import amlouJar from './assets/images/amlou_jar_1783872775704.jpg';
+import honeyJar from './assets/images/honey_jar_1783872787213.jpg';
+import arganBottle from './assets/images/argan_oil_bottle_1783872799205.jpg';
+import honeycombAmbiance from './assets/images/honeycomb_ambiance_1783872811408.jpg';
+import olivesAmbiance from './assets/images/olives_ambiance_1783872823882.jpg';
+import wovenBaskets from './assets/images/woven_baskets_ambiance_1783872843367.jpg';
+import naturalProduction from './assets/images/moroccan_natural_production.jpg';
+import amlouJarStory from './assets/images/amlou_jar_story_1784123762869.jpg';
+
+// Exact image paths generated for the brand (using Vite imports for 100% reliability in production/Vercel)
 export const ASSETS = {
-  logo: '/images/logo_tassila_1783872761746.jpg',
-  amlouJar: '/images/amlou_jar_1783872775704.jpg',
-  honeyJar: '/images/honey_jar_1783872787213.jpg',
-  arganBottle: '/images/argan_oil_bottle_1783872799205.jpg',
-  honeycombAmbiance: '/images/honeycomb_ambiance_1783872811408.jpg',
-  olivesAmbiance: '/images/olives_ambiance_1783872823882.jpg',
-  wovenBaskets: '/images/woven_baskets_ambiance_1783872843367.jpg',
-  naturalProduction: '/images/moroccan_natural_production.jpg',
-  amlouJarStory: '/images/amlou_jar_story_1784123762869.jpg',
+  logo,
+  amlouJar,
+  honeyJar,
+  arganBottle,
+  honeycombAmbiance,
+  olivesAmbiance,
+  wovenBaskets,
+  naturalProduction,
+  amlouJarStory,
+};
+
+// Create a lookup mapping from file name to the Vite-bundled asset URL.
+// This allows resolving Firestore database URLs (even if stored with old paths) to correct hashed bundle URLs.
+export const ASSETS_MAP: Record<string, string> = {
+  'logo_tassila_1783872761746.jpg': logo,
+  'amlou_jar_1783872775704.jpg': amlouJar,
+  'honey_jar_1783872787213.jpg': honeyJar,
+  'argan_oil_bottle_1783872799205.jpg': arganBottle,
+  'honeycomb_ambiance_1783872811408.jpg': honeycombAmbiance,
+  'olives_ambiance_1783872823882.jpg': olivesAmbiance,
+  'woven_baskets_ambiance_1783872843367.jpg': wovenBaskets,
+  'moroccan_natural_production.jpg': naturalProduction,
+  'amlou_jar_story_1784123762869.jpg': amlouJarStory,
 };
 
 export const DEFAULT_PRODUCTS: Product[] = [

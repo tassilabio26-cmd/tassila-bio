@@ -9,7 +9,7 @@ import {
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from './firebase';
 import { Product, SiteSettings, Order } from './types';
-import { DEFAULT_PRODUCTS } from './data';
+import { DEFAULT_PRODUCTS, ASSETS_MAP } from './data';
 
 // Helper to resolve product image URLs to stable public paths if they are local, or leave untouched if external/Firebase storage URLs
 export function resolveProductImageUrl(url: string | undefined): string {
@@ -18,6 +18,9 @@ export function resolveProductImageUrl(url: string | undefined): string {
     return url;
   }
   const filename = url.split('/').pop();
+  if (filename && ASSETS_MAP[filename]) {
+    return ASSETS_MAP[filename];
+  }
   if (filename) {
     return `/images/${filename}`;
   }
