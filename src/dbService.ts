@@ -11,17 +11,27 @@ import { db, storage } from './firebase';
 import { Product, SiteSettings, Order } from './types';
 import { DEFAULT_PRODUCTS, ASSETS_MAP } from './data';
 
-// Helper to resolve product image URLs to stable public paths if they are local, or leave untouched if external/Firebase storage URLs
+// Helper to resolve product image URLs to stable public paths if they are local, or leave untouched if external/Firebase storage URLs/Base64
 export function resolveProductImageUrl(url: string | undefined): string {
   if (!url) return '';
   if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
     return url;
   }
   const filename = url.split('/').pop();
-  if (filename && ASSETS_MAP[filename]) {
-    return ASSETS_MAP[filename];
-  }
   if (filename) {
+    // 1. Direct match
+    if (ASSETS_MAP[filename]) {
+      return ASSETS_MAP[filename];
+    }
+    // 2. Fuzzy match to bypass Vite/Vercel build hashes (e.g. amlou_jar_1783872775704-DKBG-7eD.jpg)
+    // We clean both the filename and map keys to find a match
+    const cleanFilename = filename.toLowerCase();
+    for (const key of Object.keys(ASSETS_MAP)) {
+      const baseKey = key.split('.')[0]; // e.g. "amlou_jar_1783872775704"
+      if (cleanFilename.includes(baseKey)) {
+        return ASSETS_MAP[key];
+      }
+    }
     return `/images/${filename}`;
   }
   return url;
@@ -32,8 +42,12 @@ export function subscribeProducts(callback: (products: Product[], isEmpty?: bool
   const productsCol = collection(db, 'products');
   return onSnapshot(productsCol, (snapshot) => {
     if (snapshot.empty) {
-      console.log('No products found in Firestore.');
-      callback([], true);
+      console.log('No products found in Firestore. Providing resolved default products...');
+      const resolvedDefaults = DEFAULT_PRODUCTS.map(p => ({
+        ...p,
+        image: resolveProductImageUrl(p.image)
+      }));
+      callback(resolvedDefaults, true);
     } else {
       const prods: Product[] = [];
       snapshot.forEach((docSnap) => {
@@ -45,8 +59,12 @@ export function subscribeProducts(callback: (products: Product[], isEmpty?: bool
     }
   }, (error) => {
     console.error('Error subscribing to products:', error);
-    // On subscription error (e.g. offline/init), fallback to empty list
-    callback([], false);
+    // On subscription error (e.g. offline/init), fallback to resolved defaults
+    const resolvedDefaults = DEFAULT_PRODUCTS.map(p => ({
+      ...p,
+      image: resolveProductImageUrl(p.image)
+    }));
+    callback(resolvedDefaults, false);
   });
 }
 
