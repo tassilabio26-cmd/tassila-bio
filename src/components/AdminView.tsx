@@ -64,6 +64,7 @@ export default function AdminView({
   // Form fields
   const [titleInput, setTitleInput] = useState('');
   const [categoryInput, setCategoryInput] = useState<'amlou' | 'argan' | 'honey' | 'bundles'>('amlou');
+  const [shippingCostInput, setShippingCostInput] = useState<string>('0');
   const [priceInput, setPriceInput] = useState('');
   const [costInput, setCostInput] = useState('');
   const [imageUrl, setImageUrl] = useState('');
@@ -156,6 +157,7 @@ export default function AdminView({
     setSelectedProductId(null);
     setTitleInput('');
     setCategoryInput('amlou');
+    setShippingCostInput('0');
     setImageUrl('');
     setLocalPreviewUrl(null);
     setUploadError(null);
@@ -183,6 +185,7 @@ export default function AdminView({
     setSelectedProductId(product.id);
     setTitleInput(product.name);
     setCategoryInput(product.category);
+    setShippingCostInput((product.shippingCost ?? 0).toString());
     setImageUrl(product.image);
     setLocalPreviewUrl(null);
     setUploadError(null);
@@ -348,6 +351,7 @@ export default function AdminView({
     }
 
     const finalImage = imageUrl || 'https://images.unsplash.com/photo-1589733901241-5e53429e1db4?auto=format&fit=crop&q=80&w=600';
+    const shippingCostNum = parseFloat(shippingCostInput) || 0;
 
     // Map form variants to include proper nameArabic
     const updatedVariants: ProductVariant[] = formVariants.map(v => ({
@@ -367,7 +371,8 @@ export default function AdminView({
         description: 'منتج طبيعي فاخر من تاسيلا بيو مصنوع يدوياً بكل أمانة وحب.',
         image: finalImage,
         category: categoryInput,
-        variants: updatedVariants
+        variants: updatedVariants,
+        shippingCost: shippingCostNum
       };
 
       try {
@@ -392,7 +397,8 @@ export default function AdminView({
         name: titleInput.trim(),
         category: categoryInput,
         image: finalImage,
-        variants: updatedVariants
+        variants: updatedVariants,
+        shippingCost: shippingCostNum
       };
 
       try {
@@ -722,6 +728,18 @@ export default function AdminView({
                                 </>
                               )}
                             </span>
+                          </div>
+
+                          {/* Shipping Cost Indicator */}
+                          <div className="mt-1.5 flex items-center justify-center gap-1 text-[10px] font-sans">
+                            <Truck size={11} className="text-brand-gold shrink-0" />
+                            {product.shippingCost && product.shippingCost > 0 ? (
+                              <span className="text-brand-stone font-sans">
+                                الشحن: <strong className="text-brand-gold font-bold">{product.shippingCost} د.م</strong>
+                              </span>
+                            ) : (
+                              <span className="text-emerald-400 font-bold font-sans">شحن مجاني</span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -1058,6 +1076,28 @@ export default function AdminView({
                   <p className="text-[10px] text-brand-stone mt-0.5 font-sans">اختر القسم المناسب ليظهر فيه هذا المنتج تلقائياً في المتجر</p>
                 </div>
 
+                {/* Shipping Cost field */}
+                <div className="space-y-1 text-right">
+                  <label className="block text-xs text-brand-cream font-bold font-sans flex items-center justify-end gap-1.5">
+                    <Truck size={14} className="text-brand-gold" />
+                    <span>تكاليف الشحن والتوصيل لهذا المنتج (بالدرهم)</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="number"
+                      value={shippingCostInput}
+                      onChange={(e) => setShippingCostInput(e.target.value)}
+                      placeholder="0"
+                      min="0"
+                      className="w-full bg-brand-black text-brand-cream border border-brand-gold/15 focus:border-brand-gold rounded-sm py-2 pl-12 pr-3 text-xs focus:outline-none text-right font-sans font-bold"
+                    />
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-stone font-sans">د.م</span>
+                  </div>
+                  <p className="text-[10px] text-brand-stone mt-0.5 font-sans">
+                    اكتب <span className="text-brand-gold font-bold">0</span> إذا كان الشحن مجانياً لهذا المنتج، أو أدخل مبلغ الشحن بالدرهم (مثال: 30 أو 40 درهم).
+                  </p>
+                </div>
+
                 {/* Simplified / Advanced Weights and Prices UI */}
                 {!isMultiVariantMode ? (
                   <div className="space-y-4 border-t border-brand-gold/10 pt-4 text-right">
@@ -1133,7 +1173,7 @@ export default function AdminView({
                         )}
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-right">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-right">
                         {/* Sale Price */}
                         <div className="space-y-1.5">
                           <label className="block text-[11px] text-brand-stone font-bold font-sans">سعر البيع للزبناء *</label>
@@ -1169,9 +1209,28 @@ export default function AdminView({
                           )}
                         </div>
 
+                        {/* Shipping Cost */}
+                        <div className="space-y-1.5">
+                          <label className="block text-[11px] text-brand-gold font-bold font-sans flex items-center justify-end gap-1">
+                            <Truck size={12} className="text-brand-gold" />
+                            <span>تكاليف الشحن (0=مجاني)</span>
+                          </label>
+                          <div className="relative">
+                            <input
+                              type="number"
+                              value={shippingCostInput}
+                              onChange={(e) => setShippingCostInput(e.target.value)}
+                              placeholder="0"
+                              min="0"
+                              className="w-full bg-brand-black-soft text-brand-cream border border-brand-gold/20 focus:border-brand-gold rounded-xs py-2 pl-8 pr-3 text-xs focus:outline-none text-center font-sans font-bold"
+                            />
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-stone font-sans">د.م</span>
+                          </div>
+                        </div>
+
                         {/* Cost Price */}
                         <div className="space-y-1.5">
-                          <label className="block text-[11px] text-brand-stone font-bold font-sans">سعر التكلفة لك (اختياري)</label>
+                          <label className="block text-[11px] text-brand-stone font-bold font-sans">سعر التكلفة (اختياري)</label>
                           <div className="relative">
                             <input
                               type="number"

@@ -265,6 +265,21 @@ export const TRANSLATIONS: Record<string, Record<Language, string>> = {
     fr: 'Prix réduit',
     en: 'Discounted price'
   },
+  currency_dh: {
+    ar: 'د.م',
+    fr: 'DH',
+    en: 'DH'
+  },
+  product_shipping_prefix: {
+    ar: '+ الشحن:',
+    fr: '+ Livraison:',
+    en: '+ Shipping:'
+  },
+  product_free_shipping_short: {
+    ar: 'شحن مجاني',
+    fr: 'Livraison gratuite',
+    en: 'Free shipping'
+  },
   product_add_to_cart: {
     ar: 'أضف إلى السلة',
     fr: 'Ajouter au Panier',

@@ -44,8 +44,11 @@ export default function CartDrawer({
     return sum + (item.variant?.price || 0) * item.quantity;
   }, 0);
 
-  const shippingCost = 0;
-  const total = subtotal;
+  const shippingCost = cartDetails.reduce((max, item) => {
+    const itemShipping = item.product?.shippingCost ?? 0;
+    return Math.max(max, itemShipping);
+  }, 0);
+  const total = subtotal + shippingCost;
 
   const updateQuantity = (productId: string, variantId: string, delta: number) => {
     setCart((prevCart) => {

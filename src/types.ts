@@ -14,6 +14,7 @@ export interface Product {
   image: string;
   category: 'honey' | 'amlou' | 'argan' | 'bundles';
   variants: ProductVariant[];
+  shippingCost?: number; // Delivery / Shipping cost in DH (0 for free shipping)
 }
 
 export interface Order {

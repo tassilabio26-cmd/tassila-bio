@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Leaf, Award, Compass, Sparkles, ChevronRight, ShoppingBag, ShoppingCart, Flame, Gift, Droplets, CheckCircle2 } from 'lucide-react';
+import { Leaf, Award, Compass, Sparkles, ChevronRight, ShoppingBag, ShoppingCart, Flame, Gift, Droplets, CheckCircle2, Truck } from 'lucide-react';
 import { Product, ViewType } from '../types';
 import { ASSETS } from '../data';
 import { getTranslation, translateProduct, Language } from '../translations';
@@ -148,6 +148,18 @@ export default function HomeView({
           <span className={`absolute top-4 ${isRtl ? 'right-4' : 'left-4'} px-3 py-1 text-[9px] font-sans font-bold tracking-wide uppercase border rounded-full backdrop-blur-md shadow-md ${badgeColor}`}>
             {categoryLabel}
           </span>
+
+          {/* Shipping Badge overlay */}
+          <span className={`absolute top-4 ${isRtl ? 'left-4' : 'right-4'} px-2.5 py-1 text-[9px] font-sans font-bold border rounded-full backdrop-blur-md shadow-md flex items-center gap-1 ${
+            product.shippingCost && product.shippingCost > 0
+              ? 'bg-brand-black/85 text-brand-gold border-brand-gold/30'
+              : 'bg-emerald-950/80 text-emerald-400 border-emerald-500/30'
+          }`}>
+            <Truck size={10} />
+            {product.shippingCost && product.shippingCost > 0
+              ? `${product.shippingCost} د.م`
+              : (lang === 'ar' ? 'شحن مجاني' : 'Free Shipping')}
+          </span>
         </div>
 
         {/* Detail Block */}
@@ -204,11 +216,28 @@ export default function HomeView({
               <span className="text-[9px] text-brand-stone">{getTranslation('product_discounted_price', lang)}</span>
               <div className="flex items-baseline gap-1.5 justify-end font-sans">
                 <span className="text-[10px] text-brand-stone/50 line-through">
-                  {Math.round(selectedVariant.price * 1.3)} د.م
+                  {Math.round(selectedVariant.price * 1.3)} {getTranslation('currency_dh', lang)}
                 </span>
                 <span className="text-base sm:text-lg font-display font-bold text-brand-gold">
-                  {selectedVariant.price} <span className="text-[9px] font-medium text-brand-cream">د.م</span>
+                  {selectedVariant.price} <span className="text-[9px] font-medium text-brand-cream">{getTranslation('currency_dh', lang)}</span>
                 </span>
+              </div>
+
+              {/* Shipping Cost Line under price */}
+              <div className="mt-1 text-[10px] font-sans flex items-center gap-1">
+                {product.shippingCost && product.shippingCost > 0 ? (
+                  <span className="text-brand-cream/90 flex items-center gap-0.5">
+                    <Truck size={10} className="text-brand-gold shrink-0" />
+                    <span className="text-brand-stone">{getTranslation('product_shipping_prefix', lang)}</span>
+                    <strong className="text-brand-gold font-bold">{product.shippingCost} {getTranslation('currency_dh', lang)}</strong>
+                  </span>
+                ) : (
+                  <span className="text-emerald-400 flex items-center gap-0.5 font-bold">
+                    <Truck size={10} className="text-emerald-400 shrink-0" />
+                    <span>{getTranslation('product_shipping_prefix', lang)}</span>
+                    <strong className="text-emerald-400 font-bold">{getTranslation('product_free_shipping_short', lang)}</strong>
+                  </span>
+                )}
               </div>
             </div>
 

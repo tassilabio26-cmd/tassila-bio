@@ -54,8 +54,12 @@ export default function ContactView({
     return sum + (item.variant?.price || 0) * item.quantity;
   }, 0);
 
-  const shippingCost = 0;
-  const totalAmount = subtotal;
+  const shippingCost = cartDetails.reduce((max, item) => {
+    const itemShipping = item.product?.shippingCost ?? 0;
+    return Math.max(max, itemShipping);
+  }, 0);
+
+  const totalAmount = subtotal + shippingCost;
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
